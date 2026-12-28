@@ -61,6 +61,13 @@ And then install the environment:
 ```bash
 pip install -r requirements.txt
 ```
+> **Temporary:** Pillow is currently built from source, because the fix for [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) has not been released yet. The installation therefore needs Git, a C compiler and the zlib and libjpeg development files:
+> - macOS: `xcode-select --install` and `brew install jpeg-turbo`
+> - Debian/Ubuntu: `sudo apt install git gcc zlib1g-dev libjpeg-dev`
+> - Windows: see the [Pillow build instructions](https://pillow.readthedocs.io/en/latest/installation/building-from-source.html)
+>
+> If you cannot build it, replace the `pillow @ git+...` line in `requirements.txt` with `pillow==13.0.0`. That version is affected by the vulnerability, but this project does not use the affected `ImageMath` module.
+
 Noted, if you do not change the directory in the terminal (using `cd` command), you should also add to it the path where the file is located.
 
 
