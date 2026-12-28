@@ -42,7 +42,9 @@ pandas==1.5.0
 parso==0.8.3
 pexpect==4.9.0 ; sys_platform != 'win32'
 pickleshare==0.7.5
-pillow==13.0.0
+# Pillow 13.0.0 and older are affected by CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9). No fixed release exists yet, so this is pinned to
+# the upstream commit with the fix and is built from source. Replace it with pillow==13.1.0 once that version is released.
+pillow @ git+https://github.com/python-pillow/Pillow.git@f1d7ae17507a9131ee5f7599dd045a6ef4d40e08
 platformdirs==4.14.8
 prompt-toolkit==3.0.31
 protobuf==7.36.2
